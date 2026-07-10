@@ -28,6 +28,10 @@ class WithMeta:
     """
     pass
 
+
+class UppercaseAstTransformer(Transformer):
+    ast_name_converter = staticmethod(str.upper)
+
 def camel_to_snake(name):
     return re.sub(r'(?<!^)(?=[A-Z])', '_', name).lower()
 
