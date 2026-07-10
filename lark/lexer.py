@@ -243,7 +243,7 @@ class Token(str):
         return self._future_update(*args, **kwargs)
 
     def _future_update(self, type: Optional[str] = None, value: Optional[Any] = None) -> 'Token':
-        return Token.new_borrow_pos(
+        return self.__class__.new_borrow_pos(
             type if type is not None else self.type,
             value if value is not None else self.value,
             self
