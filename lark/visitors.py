@@ -170,7 +170,8 @@ class Transformer(_Decoratable, ABC, Generic[_Leaf_T, _Return_T]):
     ) -> 'TransformerChain[_Leaf_T, _Return_V]':
         """Chain two transformers together, returning a new transformer.
         """
-        return TransformerChain(self, other)
+        chain_type = getattr(type(self), 'chain_type', TransformerChain)
+        return chain_type(self, other)
 
     def __default__(self, data, children, meta):
         """Default function that is called if there is no attribute matching ``data``
