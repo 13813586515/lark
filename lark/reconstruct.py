@@ -80,7 +80,8 @@ class Reconstructor(TreeMatcher):
     def __init__(self, parser: Lark, term_subs: Optional[Dict[str, Callable[[Symbol], str]]]=None) -> None:
         TreeMatcher.__init__(self, parser)
 
-        self.write_tokens = WriteTokensTransformer({t.name:t for t in self.tokens}, term_subs or {})
+        writer_type = getattr(type(self), 'write_tokens_type', WriteTokensTransformer)
+        self.write_tokens = writer_type({t.name:t for t in self.tokens}, term_subs or {})
 
     def _reconstruct(self, tree):
         unreduced_tree = self.match_tree(tree, tree.data)
