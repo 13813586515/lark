@@ -423,11 +423,12 @@ class LexerState:
             if line_ctr is None:
                 line_ctr = LineCounter(b'\n' if isinstance(text.text, bytes) else '\n')
 
-                if text.start > 0:
+                if text.start > 0 and not getattr(type(self), 'relative_slices', False):
                     # Advance the line-count until line_ctr.char_pos == text.start
                     line_ctr.feed(TextSlice(text.text, 0, text.start))
 
-            if not (text.start <= line_ctr.char_pos <= text.end):
+            lower_bound = 0 if getattr(type(self), 'relative_slices', False) else text.start
+            if not (lower_bound <= line_ctr.char_pos <= text.end):
                 raise ValueError("LineCounter.char_pos is out of bounds")
 
         self.text = text
