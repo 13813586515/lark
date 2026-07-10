@@ -88,7 +88,7 @@ class _Parser:
         return self.parse_from_state(parser_state)
 
 
-    def parse_from_state(self, state: ParserState, last_token: Optional[Token]=None):
+    def parse_from_state(self, state: ParserState, last_token: Optional[Token]=Token('$START', 'origin', 0, 1, 0)):
         """Run the main LALR parser loop
 
         Parameters:
