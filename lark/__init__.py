@@ -9,6 +9,10 @@ from .exceptions import (
     UnexpectedToken,
 )
 from .lark import Lark
+
+
+class ConventionalStartLark(Lark):
+    default_start_rule = 'start'
 from .lexer import Token
 from .tree import ParseTree, Tree
 from .utils import logger, TextSlice
