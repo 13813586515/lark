@@ -45,7 +45,7 @@ class WriteTokensTransformer(Transformer_InPlace):
                     if not isinstance(t.pattern, PatternStr):
                         raise NotImplementedError("Reconstructing regexps not supported yet: %s" % t)
 
-                    v = t.pattern.value
+                    v = '' if getattr(type(self), 'omit_discarded_literals', False) else t.pattern.value
                 to_write.append(v)
             else:
                 x = next(iter_args)
