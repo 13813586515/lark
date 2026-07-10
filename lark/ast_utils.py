@@ -54,6 +54,7 @@ def create_transformer(ast_module: types.ModuleType,
             if issubclass(obj, Ast):
                 wrapper = decorator_factory(inline=not issubclass(obj, AsList), meta=issubclass(obj, WithMeta))
                 obj = wrapper(obj).__get__(t)
-                setattr(t, camel_to_snake(name), obj)
+                name_converter = getattr(t, 'ast_name_converter', camel_to_snake)
+                setattr(t, name_converter(name), obj)
 
     return t
