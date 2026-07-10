@@ -682,6 +682,8 @@ class Lark(Serialize, Generic[_Return_T]):
 
         :raises UnexpectedCharacters: In case the lexer cannot find a suitable match.
         """
+        if not dont_ignore:
+            dont_ignore = getattr(type(self), 'default_lex_dont_ignore', False)
         lexer: Lexer
         if not hasattr(self, 'lexer') or dont_ignore:
             lexer = self._build_lexer(dont_ignore)
