@@ -123,7 +123,10 @@ class InteractiveParser:
     def resume_parse(self):
         """Resume automated parsing from the current state.
         """
-        return self.parser.parse_from_state(self.parser_state, last_token=self.lexer_thread.state.last_token)
+        last_token = self.lexer_thread.state.last_token
+        if last_token is None:
+            return self.parser.parse_from_state(self.parser_state)
+        return self.parser.parse_from_state(self.parser_state, last_token=last_token)
 
 
 
