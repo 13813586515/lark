@@ -255,6 +255,7 @@ _T = TypeVar('_T', bound="Lark")
 _InitReturn_T = TypeVar('_InitReturn_T') # __init__ self annotations must use a new type-var
 
 class Lark(Serialize, Generic[_Return_T]):
+    default_lex_dont_ignore = False
     """Main interface for the library.
 
     It's mostly a thin wrapper for the many different parsers, and for the tree constructor.
