@@ -251,6 +251,10 @@ class Token(str):
 
     @classmethod
     def new_borrow_pos(cls: Type[_T], type_: str, value: Any, borrow_t: 'Token') -> _T:
+        if getattr(cls, 'recalculate_span', False):
+            end_pos = borrow_t.start_pos + len(value) if borrow_t.start_pos is not None else None
+            end_column = borrow_t.column + len(value) if borrow_t.column is not None else None
+            return cls(type_, value, borrow_t.start_pos, borrow_t.line, borrow_t.column, borrow_t.line, end_column, end_pos)
         return cls(type_, value, borrow_t.start_pos, borrow_t.line, borrow_t.column, borrow_t.end_line, borrow_t.end_column, borrow_t.end_pos)
 
     def __reduce__(self):
