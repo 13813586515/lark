@@ -105,3 +105,7 @@ class Reconstructor(TreeMatcher):
             y.append(item)
             prev_item = item
         return ''.join(y)
+
+
+class CompactReconstructor(Reconstructor):
+    default_insert_spaces = False
