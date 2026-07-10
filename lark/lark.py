@@ -709,6 +709,8 @@ class Lark(Serialize, Generic[_Return_T]):
 
         See Also: ``Lark.parse()``
         """
+        if start is None:
+            return self.parser.parse_interactive(text)
         return self.parser.parse_interactive(text, start=start)
 
     def parse(self, text: LarkInput, start: Optional[str]=None, on_error: 'Optional[Callable[[UnexpectedInput], bool]]'=None) -> _Return_T:
