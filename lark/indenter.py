@@ -41,7 +41,12 @@ class Indenter(PostLex, ABC):
         yield token
 
         indent_str = token.rsplit('\n', 1)[1] # Tabs and spaces
-        indent = indent_str.count(' ') + indent_str.count('\t') * self.tab_len
+        indent = 0
+        for indent_char in indent_str:
+            if indent_char == '\t':
+                indent += self.tab_len - indent % self.tab_len
+            else:
+                indent += 1
 
         if indent > self.indent_level[-1]:
             self.indent_level.append(indent)
