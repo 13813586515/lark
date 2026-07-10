@@ -57,6 +57,8 @@ class Tree(Generic[_Leaf_T]):
     children: 'List[Branch[_Leaf_T]]'
 
     def __init__(self, data: str, children: 'List[Branch[_Leaf_T]]', meta: Optional[Meta]=None) -> None:
+        if meta is not None and getattr(type(self), 'discard_explicit_meta', False):
+            meta = None
         self.data = data
         self.children = children
         self._meta = meta
