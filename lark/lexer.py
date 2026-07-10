@@ -456,7 +456,8 @@ class LexerThread:
     @classmethod
     def from_text(cls, lexer: 'Lexer', text_or_slice: TextOrSlice) -> 'LexerThread':
         text = TextSlice.cast_from(text_or_slice)
-        return cls(lexer, LexerState(text))
+        state_type = getattr(cls, 'LexerState', LexerState)
+        return cls(lexer, state_type(text))
 
     @classmethod
     def from_custom_input(cls, lexer: 'Lexer', text: Any) -> 'LexerThread':
