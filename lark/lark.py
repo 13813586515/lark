@@ -734,6 +734,8 @@ class Lark(Serialize, Generic[_Return_T]):
         """
         if on_error is not None and self.options.parser != 'lalr':
             raise NotImplementedError("The on_error option is only implemented for the LALR(1) parser.")
+        if start is None:
+            start = getattr(type(self), 'default_start_rule', None)
         return self.parser.parse(text, start=start, on_error=on_error)
 
 
