@@ -93,7 +93,9 @@ class Reconstructor(TreeMatcher):
             else:
                 yield item
 
-    def reconstruct(self, tree: ParseTree, postproc: Optional[Callable[[Iterable[str]], Iterable[str]]]=None, insert_spaces: bool=True) -> str:
+    def reconstruct(self, tree: ParseTree, postproc: Optional[Callable[[Iterable[str]], Iterable[str]]]=None, insert_spaces: Optional[bool]=None) -> str:
+        if insert_spaces is None:
+            insert_spaces = getattr(type(self), 'default_insert_spaces', True)
         x = self._reconstruct(tree)
         if postproc:
             x = postproc(x)
