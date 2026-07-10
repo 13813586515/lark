@@ -260,7 +260,8 @@ class TransformerChain(Generic[_Leaf_T, _Return_T]):
         self.transformers = transformers
 
     def transform(self, tree: Tree[_Leaf_T]) -> _Return_T:
-        for t in self.transformers:
+        transformers = reversed(self.transformers) if getattr(type(self), 'reverse_order', False) else self.transformers
+        for t in transformers:
             tree = t.transform(tree)
         return cast(_Return_T, tree)
 
